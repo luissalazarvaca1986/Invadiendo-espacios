@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los 23 conceptos · Invadiendo Espacios</title>
+<meta name="description" content="Los diez conceptos, los cinco principios y los ocho patrones de «Invadiendo Espacios», cada uno en una frase y con el sitio del juego donde se ve funcionando.">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div class="envoltura">
+
+  <p class="titulo-prueba">EL TEMARIO, Y DÓNDE MIRARLO</p>
+  <p class="lema-prueba">Veintitrés términos, cada uno en una frase. Y para cada uno, el sitio
+  del juego donde se le ve funcionando — porque un concepto que no se puede señalar con el dedo
+  todavía no se ha entendido.</p>
+
+  <p class="guia">No están explicados aquí: para eso está el libro. Están <strong>aplicados</strong>,
+  y esta página dice dónde. Vuelve a <a href="index.html">la partida</a> con la lista al lado y
+  búscalos ocurrir.</p>
+
+  <div class="recuadro pensar">
+    <div class="etiqueta">Detengámonos a pensar · el libro entero es una sola pregunta</div>
+    <p>Casi todas las decisiones de diseño son la misma decisión repetida, y la decisión es
+    <strong>de quién es cada cosa</strong>. Quién guarda un dato. Quién decide que un invasor ha
+    muerto. Quién sabe que la formación tocó el borde. Quién sabe que esa nave que acabas de
+    derribar llevaba algo dentro.</p>
+    <p>Los veintitrés términos de abajo son maneras de contestarla. Ninguno es un fin en sí
+    mismo: si una sección de tu programa no puede decir qué dolor le resuelve, no lo necesita.</p>
+  </div>
+
+  <div id="catalogo"></div>
+
+  <div class="recuadro comprueba">
+    <div class="etiqueta">Compruébalo · los tres que el libro incumple a propósito</div>
+    <p><strong>Abierto/cerrado</strong>: <code>TipoInvasor</code> se modifica para añadir un tipo.
+    El principio pide cero archivos abiertos y aquí es uno. Llegar a cero exigiría una clase por
+    tipo, y serían tres clases vacías que el capítulo 9 descartó por buenas razones.</p>
+    <p><strong>Responsabilidad única</strong>: <code>Partida</code> tiene cinco razones para
+    cambiar durante casi todo el libro, y se dice mientras se escribe. Repartirla antes de que
+    doliera habría sido enseñar la respuesta antes del reto.</p>
+    <p><strong>Segregación de interfaces</strong>: <code>Entidad</code> tiene dos grupos de
+    clientes que se solapan casi del todo y no se partió. Es una decisión que puede envejecer
+    mal, y por eso está escrita en lugar de deducida.</p>
+    <p>Un libro que presentara cinco principios y un código que los cumple todos estaría
+    enseñando otra cosa: que existen diseños sin tensiones. No existen.</p>
+  </div>
+
+</div>
+
+<script src="js/instrumentos/catalogo.js"></script>
+<script src="js/ui-comun.js"></script>
+<script src="js/ui-principios.js"></script>
+<script>arrancarCatalogo();</script>
+</body>
+</html>

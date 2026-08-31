@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugar · Invadiendo Espacios</title>
+<meta name="description" content="Un Space Invaders repartido en objetos, jugable en el navegador, con los principios de diseño anotándose solos mientras juegas. Código de acompañamiento del libro «Invadiendo Espacios».">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div class="envoltura">
+
+  <p class="titulo-prueba">PONLO A PRUEBA TÚ MISMO</p>
+  <p class="lema-prueba">El invasor eres tú. Juega —y mira, a la derecha, cómo cada cosa que
+  ocurre en la pantalla es un principio de diseño aplicándose sobre objetos concretos.</p>
+
+  <h2>1 · La partida <span class="capitulo">capítulos 28 a 30 — el jugador entra en el juego</span></h2>
+
+  <p class="guia">Muévete con <kbd>←</kbd> <kbd>→</kbd> (o <kbd>a</kbd> <kbd>d</kbd>) y dispara
+  con <kbd>espacio</kbd>. Derriba las naves que llevan algo dentro: sueltan una mejora que cae
+  despacio, y si pasas por debajo te la pones encima de la que ya tuvieras.</p>
+
+  <div class="panel-control">
+    <div class="controles">
+      <div class="campo">
+        <label for="quien">quién juega</label>
+        <select id="quien">
+          <option value="automata">el autómata — mira cómo se anota solo</option>
+          <option value="humano">tú</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="estrategia">cómo dispara la invasión</label>
+        <select id="estrategia">
+          <option value="azar">al azar — la del arcade</option>
+          <option value="columna">a tu columna — cruel</option>
+          <option value="rafaga">en ráfaga</option>
+          <option value="el primero">siempre el primero — doble de prueba</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="semilla">semilla</label>
+        <input type="number" id="semilla" value="7" min="0" max="99999">
+      </div>
+      <div class="campo">
+        <label for="oleada">empezar en la oleada</label>
+        <input type="number" id="oleada" value="1" min="1" max="20">
+      </div>
+    </div>
+    <div class="fila-botones">
+      <button class="accion primaria" id="nueva">nueva partida</button>
+      <button class="accion" id="jugar">pausa</button>
+      <label class="tenue">velocidad
+        <input type="range" id="velocidad" min="40" max="200" value="120">
+        <span id="velocidad-txt"></span></label>
+    </div>
+  </div>
+
+  <div class="zona-juego-oo">
+    <div>
+      <div class="caja-juego">
+        <pre class="tablero" id="tablero"></pre>
+      </div>
+      <p class="marcador-juego" id="marcador"></p>
+
+      <p class="ayuda-teclado">
+        <span class="solo-tactil"><strong>Usa los botones de abajo.</strong></span>
+        <span class="solo-con-teclado"><kbd>←</kbd><kbd>→</kbd> mover · <kbd>espacio</kbd>
+        disparar · <kbd>q</kbd> abandonar</span>
+      </p>
+      <div class="fila-botones">
+        <button class="accion" id="izq">◄</button>
+        <button class="accion" id="fuego">disparar</button>
+        <button class="accion" id="der">►</button>
+      </div>
+
+      <div class="recuadro pensar">
+        <div class="etiqueta">Detengámonos a pensar · dos perillas que no son de adorno</div>
+        <p><strong>La semilla.</strong> Cámbiala y vuelve a jugar: con la misma semilla, la misma
+        partida hasta la última bomba. Entra por el constructor de <code>Partida</code>, y si la
+        partida se fabricara su propio azar no habría nada que comprobar en todo el libro.</p>
+        <p><strong>La oleada de inicio.</strong> Salta a la 8 sin jugar siete. Eso es lo que
+        compró la fábrica del capítulo 20 — y no fue el diseño: fue que el bucle de afinar pasara
+        de varios segundos a instantáneo. Mira cómo cambia lo que trae cada oleada.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin-top:0">2 · Los principios, según ocurren</h3>
+      <p class="guia">Cada línea es algo que acaba de pasar en la pantalla, con el principio que
+      lo explica y <strong>los objetos concretos</strong> a los que se le aplicó. Se lee de
+      arriba abajo: lo último, primero.</p>
+      <ul class="principios" id="principios"></ul>
+
+      <h3>Los diez mejores <span class="tenue">— guardados por un repositorio</span></h3>
+      <ul class="principios" id="marcadores" style="max-height:11em"></ul>
+      <p class="pequeno tenue">Se guardan en tu navegador. En la versión de escritorio, en un
+      archivo; en las mediciones, en memoria. El juego no distingue: pide «anotar».</p>
+
+      <h3>Cuántas veces has visto cada uno</h3>
+      <div class="cuenta-principios" id="cuenta"></div>
+      <p class="pequeno tenue">Los que siguen apagados no han ocurrido todavía. Algunos necesitan
+      llegar lejos: la habilidad combinada aparece en la oleada 8, y el OVNI cuando le apetece.</p>
+    </div>
+  </div>
+
+  <h2>3 · Cómo se anota todo esto <span class="capitulo">y por qué el juego no se entera</span></h2>
+
+  <p class="guia">El panel de la derecha no está dentro del juego. Es un instrumento que lo
+  observa desde fuera, y esa separación no es un detalle de implementación: <strong>es el
+  capítulo 22 funcionando delante de ti</strong>.</p>
+
+  <div class="contraste">
+    <div>
+      <h4>Lo que escucha</h4>
+      <p>El registro <strong>se suscribe</strong> a <code>Sucesos</code>, el mismo publicador que
+      usaría un marcador o un reproductor de sonido. Cuando un invasor muere, la partida publica
+      que ha muerto y no sabe quién escucha, ni cuántos, ni si hay alguno.</p>
+      <p>Que un panel entero se pueda enganchar sin tocar una línea del juego es exactamente lo
+      que compra el patrón. Quien muere no sabe quién le llora.</p>
+    </div>
+    <div>
+      <h4>Lo que mira</h4>
+      <p>Hay cosas que el juego no publica porque a nadie <em>del juego</em> le hacen falta: que
+      el bucle sea polimórfico, que un escudo acabe de ceder una carga. Eso el instrumento lo
+      <strong>mira</strong>, comparando el estado con el del turno anterior.</p>
+      <p>Mirar no es participar. Si este panel obligara a cambiar <code>partida.js</code>, el
+      instrumento estaría mal hecho: sería una responsabilidad más de una clase que ya tiene
+      cinco.</p>
+    </div>
+  </div>
+
+  <div class="recuadro comprueba">
+    <div class="etiqueta">Compruébalo · el Singleton que no está</div>
+    <p>Hay <strong>un</strong> cañón. Busca en el código la clase que lo impida: no existe. Hay
+    uno porque la raíz de composición crea uno, y de «debe haber uno» no se deduce «la clase debe
+    prohibir dos» — se deduce que alguien tiene que crear uno solo y repartirlo.</p>
+    <p>El único singleton del juego es <code>RelojSingleton</code>, en <code>js/patrones/reloj.js</code>,
+    <strong>conservado para criticarlo</strong>. Y deja su huella medible: de los dos accesos a un
+    atributo privado ajeno que hay en todo el juego, uno está ahí. No se ha arreglado.</p>
+  </div>
+
+</div>
+
+<script src="js/dominio/geometria.js"></script>
+<script src="js/dominio/tipos.js"></script>
+<script src="js/dominio/entidad.js"></script>
+<script src="js/dominio/habilidad.js"></script>
+<script src="js/dominio/disparo.js"></script>
+<script src="js/dominio/arma.js"></script>
+<script src="js/dominio/invasor.js"></script>
+<script src="js/dominio/canon.js"></script>
+<script src="js/dominio/bunker.js"></script>
+<script src="js/dominio/ovni.js"></script>
+<script src="js/dominio/recompensa.js"></script>
+<script src="js/dominio/formacion.js"></script>
+<script src="js/patrones/azar.js"></script>
+<script src="js/patrones/eventos.js"></script>
+<script src="js/estrategias/disparo.js"></script>
+<script src="js/patrones/fabrica.js"></script>
+<script src="js/patrones/reloj.js"></script>
+<script src="js/patrones/repositorio.js"></script>
+<script src="js/patrones/entrada.js"></script>
+<script src="js/dominio/partida.js"></script>
+<script src="js/control/jugador.js"></script>
+<script src="js/vista/consola.js"></script>
+<script src="js/control/bucle.js"></script>
+<script src="js/instrumentos/catalogo.js"></script>
+<script src="js/instrumentos/principios.js"></script>
+<script src="js/ui-comun.js"></script>
+<script src="js/ui-jugar.js"></script>
+<script>arrancarJuego();</script>
+</body>
+</html>

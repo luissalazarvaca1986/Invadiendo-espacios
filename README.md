@@ -3,8 +3,9 @@
 > **El invasor eres tú.** La invasión es la que ejecutas al llevar tus necesidades al mundo
 > digital para que el computador se someta a ellas.
 
-Código del libro **_Invadiendo Espacios. Orientación a objetos con Space Invaders, para
-programadores y no programadores_**, de Luis Alfonso Salazar Vaca.
+Código del libro **_Invadiendo Espacios. Orientación a objetos con base en el análisis del juego
+clásico de arcade «Space Invaders», para programadores y no programadores_**, de Luis Alfonso
+Salazar Vaca.
 
 Un Space Invaders repartido en objetos, jugable en el navegador, con **los principios de diseño
 anotándose solos mientras juegas**.
@@ -199,6 +200,21 @@ semilla: con ella la partida se repite entera.
 ## Licencia
 
 Código bajo licencia MIT — úsalo, cámbialo, dalo en clase. El texto del libro es del autor.
+
+---
+
+## Marcas y propiedad intelectual
+
+Space Invaders se usa aquí como **referencia cultural, histórica y caso de estudio educativo**.
+Space Invaders y las marcas, nombres, personajes, diseños, elementos gráficos y demás activos
+asociados al videojuego original pertenecen a sus respectivos titulares. Este proyecto **no está
+afiliado, patrocinado, autorizado ni respaldado por TAITO Corporation** ni por los titulares de
+los derechos de Space Invaders.
+
+El juego de este repositorio es una **implementación original creada con fines educativos**: no
+reproduce el código fuente, los sprites, los recursos gráficos, los sonidos ni la música del
+videojuego original. La mención de nombres comerciales o marcas registradas no implica propiedad
+sobre dichas marcas ni relación comercial con sus titulares.
 
 ---
 
